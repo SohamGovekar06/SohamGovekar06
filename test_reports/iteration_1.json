@@ -1,0 +1,40 @@
+{
+  "summary": "Backend: All 41 pytest cases PASSED against public EXPO_PUBLIC_BACKEND_URL (auth/register/login/me, profile, listings CRUD with filters/search/sort/featured, files_access gating, buy/subscribe/pledge incl. own-listing 400, pledge notification, messages threads & ordering, creator/backer dashboards, admin stats/listings/users/action/verify, non-admin 403). Frontend (Expo web preview, 375x667): Login (admin prefill + Sign in), Discover with category chips, listing detail with sticky Buy/Sub/Invest bar (only for non-creators), Buy unlocks files_access, Pledge modal submits & shows toast, Inquiry modal navigates to chat screen with messages preloaded, Inbox lists threads, Profile shows dashboard stats, Admin panel renders with Listings/Users tabs, Approve/Reject/Remove and toggle-verify actions all work end-to-end. No JS errors, no red screens, no expo deprecated packages detected.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Search tab", "issue": "No auto-search / debounce — results only refresh on Enter (onSubmitEditing). User typing in /(tabs)/search.tsx sees empty list until they press the search/return key. Consider debounced search-as-you-type.", "testID": "search-input", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Discover / Listing detail", "issues": ["Seed cover images are unrelated to listing titles: AutoCart (AI Grocery) shows a recruiter/hiring dashboard; GreenRoute (Campus EV Mapping) shows space/astronaut; DormDeck shows finance UI. Replace with topic-appropriate Unsplash URLs in server.py seed block.", "Cover image on detail screen renders slightly wider than viewport and is horizontally clipped on small widths; consider resizeMode='cover' with explicit width=100%."]}
+    ],
+    "react_native_issues": [
+      {"component": "Multiple (pressables)", "issue": "Console warning: 'props.pointerEvents is deprecated. Use style.pointerEvents' — likely from a dependency or a View prop. Should be migrated to style.pointerEvents to avoid future RN breaking change."}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_nexora_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Replace seed cover_image URLs in server.py samples with images that visually match each project (grocery for AutoCart, EV/scooter for GreenRoute, hostel/dorm for DormDeck).",
+    "Add debounced search-as-you-type in app/(tabs)/search.tsx so results update without pressing Enter (call run() in a useEffect debounced by ~300ms when q/stage/sort change).",
+    "Audit pointerEvents prop usage and migrate to style.pointerEvents to silence RN deprecation warning.",
+    "Consider constraining cover image width on listing detail (currently overflows viewport on 375px width)."
+  ],
+  "critical_code_review_comments": [
+    "server.py is a single 850-line file containing auth, listings, payments, messages, dashboards and admin — split into routers/modules (auth.py, listings.py, payments.py, admin.py) once MVP stabilizes.",
+    "Email validation via pydantic EmailStr rejects RFC reserved TLDs (.test, .example). Documentation/dev README should note that QA must use real-looking domains like @nexoratest.com.",
+    "POST /api/listings/{id}/buy & /subscribe trust client-side 'buy_enabled' check — fine for mocked Razorpay but should be re-validated when wiring real gateway with signed orders.",
+    "GET /api/listings/{id} increments views on every fetch including owner views — consider skipping increment for creator_id.",
+    "Admin endpoints accept action via query string (?action=approve) — POST bodies would be more idiomatic but acceptable for MVP."
+  ],
+  "updated_files": ["/app/backend/tests/test_nexora_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "success_rate": {"backend": "100% (41/41)", "frontend": "~95% (all primary flows green; only minor UX/design issues)"},
+  "seed_data_creation": "Backend auto-seeds 3 listings (prj_seed_001/002/003) and the admin user (admin@nexora.app). Tests create their own TEST_ prefixed users/listings and clean them up at the end of the run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use @nexoratest.com or similar non-reserved TLDs for register tests (pydantic EmailStr rejects .test). Backend public URL: https://innovate-fund-2.preview.emergentagent.com — all routes under /api. Admin: admin@nexora.app / Admin@12345 is seeded on every boot. For listing detail testID names use 'buy-button' / 'subscribe-button' / 'invest-button' (NOT 'listing-*'). Admin link testID is 'open-admin' on profile screen.",
+  "rca_of_issue": "No critical bugs. The two reported items (search needs Enter, mismatched seed images) are UX/content issues not functional defects."
+}
