@@ -4,8 +4,8 @@ import {
 } from "react-native";
 import { useRouter, Link } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, spacing, font } from "@/src/theme";
-import { PrimaryButton, Field, inputStyle } from "@/src/components";
+import { colors, spacing, font, radius } from "@/src/theme";
+import { PrimaryButton, Field, inputStyle, GridBackdrop } from "@/src/components";
 import { useAuth } from "@/src/auth";
 
 export default function Register() {
@@ -33,28 +33,34 @@ export default function Register() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+      <GridBackdrop />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-          <Text style={styles.brand}>Nexora</Text>
-          <Text style={styles.h1}>Create your account</Text>
-          <Text style={styles.sub}>One account for buying, subscribing, listing and pledging.</Text>
+          <View style={styles.brandRow}>
+            <View style={styles.brandDot} />
+            <Text style={styles.brand}>NEXORA</Text>
+          </View>
+          <View style={styles.card}>
+            <Text style={styles.h1}>Create your account</Text>
+            <Text style={styles.sub}>Join builders, buyers and investors on Nexora.</Text>
 
-          <Field label="Full name">
-            <TextInput testID="register-name-input" value={name} onChangeText={setName} placeholder="Ada Lovelace" placeholderTextColor={colors.muted} style={inputStyle} />
-          </Field>
-          <Field label="Email">
-            <TextInput testID="register-email-input" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@college.edu" placeholderTextColor={colors.muted} style={inputStyle} />
-          </Field>
-          <Field label="Password">
-            <TextInput testID="register-password-input" value={pwd} onChangeText={setPwd} secureTextEntry placeholder="At least 6 characters" placeholderTextColor={colors.muted} style={inputStyle} />
-          </Field>
+            <Field label="Full name">
+              <TextInput testID="register-name-input" value={name} onChangeText={setName} placeholder="Ada Lovelace" placeholderTextColor={colors.muted} style={inputStyle} />
+            </Field>
+            <Field label="Email">
+              <TextInput testID="register-email-input" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@college.edu" placeholderTextColor={colors.muted} style={inputStyle} />
+            </Field>
+            <Field label="Password">
+              <TextInput testID="register-password-input" value={pwd} onChangeText={setPwd} secureTextEntry placeholder="At least 6 characters" placeholderTextColor={colors.muted} style={inputStyle} />
+            </Field>
 
-          {err ? <Text style={styles.err}>{err}</Text> : null}
+            {err ? <Text style={styles.err}>{err}</Text> : null}
 
-          <PrimaryButton testID="register-submit-button" label="Create account" onPress={submit} loading={busy} />
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>Already have an account? </Text>
-            <Link href="/login" testID="register-login-link"><Text style={styles.link}>Sign in</Text></Link>
+            <PrimaryButton testID="register-submit-button" label="Create account" onPress={submit} loading={busy} glowing />
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Already have an account? </Text>
+              <Link href="/login" testID="register-login-link"><Text style={styles.link}>Sign in →</Text></Link>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -65,11 +71,23 @@ export default function Register() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.surface },
   scroll: { padding: spacing.xl, paddingTop: spacing.xxxl },
-  brand: { fontSize: 38, color: colors.brand, fontWeight: "500" },
-  h1: { fontSize: font.sizes.xxl, fontWeight: "500", color: colors.onSurface, marginTop: spacing.xl },
-  sub: { color: colors.muted, marginBottom: spacing.xl, fontSize: font.sizes.base },
+  brandRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: spacing.xl },
+  brandDot: {
+    width: 12, height: 12, borderRadius: 6, backgroundColor: colors.brand,
+    shadowColor: colors.brand, shadowOpacity: 1, shadowRadius: 10,
+  },
+  brand: { fontSize: 22, color: colors.onSurface, fontWeight: "700", letterSpacing: 4 },
+  card: {
+    backgroundColor: colors.surfaceSecondary,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.xl,
+  },
+  h1: { fontSize: font.sizes.xxl, fontWeight: "700", color: colors.onSurface, letterSpacing: -0.4 },
+  sub: { color: colors.onSurfaceTertiary, marginBottom: spacing.xl, fontSize: font.sizes.base, marginTop: 4 },
   err: { color: colors.error, marginBottom: spacing.md },
   footer: { flexDirection: "row", justifyContent: "center", marginTop: spacing.xl },
   footerText: { color: colors.onSurfaceTertiary, fontSize: font.sizes.base },
-  link: { color: colors.brandPrimary, fontWeight: "500", fontSize: font.sizes.base },
+  link: { color: colors.brand, fontWeight: "700", fontSize: font.sizes.base },
 });

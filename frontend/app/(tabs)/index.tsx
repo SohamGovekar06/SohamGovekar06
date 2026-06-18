@@ -2,8 +2,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import { View, Text, StyleSheet, ScrollView, RefreshControl, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "expo-router";
-import { colors, spacing, font, CATEGORIES } from "@/src/theme";
-import { Chip, EmptyState } from "@/src/components";
+import { Ionicons } from "@expo/vector-icons";
+import { colors, spacing, font, CATEGORIES, radius } from "@/src/theme";
+import { Chip, EmptyState, GridBackdrop } from "@/src/components";
 import { HeroCard, ListingCard, Listing } from "@/src/listing-card";
 import { api } from "@/src/api";
 
@@ -35,11 +36,19 @@ export default function Discover() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
+      <GridBackdrop />
       <View style={styles.header}>
-        <View>
-          <Text style={styles.brand}>Nexora</Text>
-          <Text style={styles.tag}>Discover student-built projects</Text>
+        <View style={styles.brandRow}>
+          <View style={styles.brandDot} />
+          <Text style={styles.brand}>NEXORA</Text>
         </View>
+        <View style={styles.bell}>
+          <Ionicons name="notifications-outline" size={20} color={colors.onSurfaceTertiary} />
+        </View>
+      </View>
+      <View style={styles.subheader}>
+        <Text style={styles.greeting}>The pipeline</Text>
+        <Text style={styles.greetSub}>Discover student-built projects, ready to back.</Text>
       </View>
       <View style={styles.chipRowWrap}>
         <ScrollView
@@ -54,13 +63,17 @@ export default function Discover() {
         </ScrollView>
       </View>
       {loading ? (
-        <View style={styles.center}><ActivityIndicator color={colors.brandPrimary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.brand} /></View>
       ) : (
         <ScrollView
-          contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.md, paddingBottom: 110 }}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} />}
+          contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.md, paddingBottom: 120 }}
+          refreshControl={<RefreshControl tintColor={colors.brand} refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} />}
         >
           {hero ? <HeroCard item={hero} /> : null}
+          <View style={styles.sectionTitleRow}>
+            <Text style={styles.sectionTitle}>LATEST DROPS</Text>
+            <View style={styles.sectionLine} />
+          </View>
           {items.length === 0 ? (
             <EmptyState title="No projects yet" subtitle="Be the first to list a project in this category." />
           ) : (
@@ -74,10 +87,23 @@ export default function Discover() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.surface },
-  header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.md },
-  brand: { fontSize: 28, color: colors.brand, fontWeight: "500", letterSpacing: -0.5 },
-  tag: { color: colors.muted, fontSize: font.sizes.base, marginTop: 2 },
-  chipRowWrap: { height: 56, justifyContent: "center", borderBottomWidth: 1, borderBottomColor: colors.border },
+  header: { flexDirection: "row", paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.sm, alignItems: "center" },
+  brandRow: { flexDirection: "row", alignItems: "center", gap: 8, flex: 1 },
+  brandDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.brand, shadowColor: colors.brand, shadowOpacity: 1, shadowRadius: 8 },
+  brand: { fontSize: 18, color: colors.onSurface, fontWeight: "700", letterSpacing: 3 },
+  bell: {
+    width: 38, height: 38, borderRadius: 19,
+    alignItems: "center", justifyContent: "center",
+    backgroundColor: colors.surfaceSecondary,
+    borderWidth: 1, borderColor: colors.border,
+  },
+  subheader: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.sm },
+  greeting: { fontSize: font.sizes.xxxl, color: colors.onSurface, fontWeight: "700", letterSpacing: -1 },
+  greetSub: { color: colors.onSurfaceTertiary, fontSize: font.sizes.base, marginTop: 4 },
+  chipRowWrap: { height: 56, justifyContent: "center" },
   chipRow: { paddingHorizontal: spacing.lg, gap: spacing.sm, alignItems: "center" },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  sectionTitleRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, marginBottom: spacing.md, marginTop: spacing.sm },
+  sectionTitle: { color: colors.brand, fontSize: 11, fontWeight: "700", letterSpacing: 2 },
+  sectionLine: { flex: 1, height: 1, backgroundColor: colors.border },
 });

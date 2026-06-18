@@ -48,12 +48,20 @@ export default function Chat() {
   return (
     <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
       <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.back} testID="chat-back"><Ionicons name="chevron-back" size={22} color={colors.onSurface} /></Pressable>
-        <Text style={styles.title} numberOfLines={1}>{peer?.name || "Conversation"}</Text>
+        <Pressable onPress={() => router.back()} style={styles.back} testID="chat-back">
+          <Ionicons name="chevron-back" size={22} color={colors.onSurface} />
+        </Pressable>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarText}>{(peer?.name || "U")[0]?.toUpperCase()}</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.title} numberOfLines={1}>{peer?.name || "Conversation"}</Text>
+          <Text style={styles.sub}>Active now</Text>
+        </View>
       </View>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }} keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 0}>
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
         {loading ? (
-          <View style={styles.center}><ActivityIndicator color={colors.brandPrimary} /></View>
+          <View style={styles.center}><ActivityIndicator color={colors.brand} /></View>
         ) : (
           <ScrollView ref={scrollRef} contentContainerStyle={{ padding: spacing.lg, gap: spacing.sm }}>
             {msgs.map((m) => {
@@ -76,7 +84,9 @@ export default function Chat() {
             testID="chat-input"
             onSubmitEditing={send}
           />
-          <Pressable onPress={send} style={styles.sendBtn} testID="chat-send"><Ionicons name="send" size={18} color={colors.onBrandPrimary} /></Pressable>
+          <Pressable onPress={send} style={styles.sendBtn} testID="chat-send">
+            <Ionicons name="arrow-up" size={20} color={colors.onBrandPrimary} />
+          </Pressable>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -85,15 +95,18 @@ export default function Chat() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.surface },
-  header: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
+  header: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border },
   back: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: font.sizes.lg, color: colors.onSurface, fontWeight: "500", flex: 1 },
+  avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surfaceTertiary, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: colors.border },
+  avatarText: { color: colors.brand, fontSize: font.sizes.base, fontWeight: "700" },
+  title: { fontSize: font.sizes.lg, color: colors.onSurface, fontWeight: "700" },
+  sub: { color: colors.brand, fontSize: 10, letterSpacing: 1, fontWeight: "600" },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   bubble: { maxWidth: "80%", padding: spacing.md, borderRadius: radius.md },
-  bubbleMine: { backgroundColor: colors.brandPrimary, alignSelf: "flex-end", borderBottomRightRadius: 4 },
+  bubbleMine: { backgroundColor: colors.brand, alignSelf: "flex-end", borderBottomRightRadius: 4 },
   bubbleTheirs: { backgroundColor: colors.surfaceSecondary, alignSelf: "flex-start", borderBottomLeftRadius: 4, borderWidth: 1, borderColor: colors.border },
-  bubbleText: { color: colors.onSurface, fontSize: font.sizes.base },
-  inputBar: { flexDirection: "row", padding: spacing.md, gap: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surfaceSecondary },
-  input: { flex: 1, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: radius.pill, paddingHorizontal: spacing.lg, paddingVertical: 10, color: colors.onSurface, fontSize: font.sizes.base },
-  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.brandPrimary, alignItems: "center", justifyContent: "center" },
+  bubbleText: { color: colors.onSurface, fontSize: font.sizes.base, lineHeight: 20 },
+  inputBar: { flexDirection: "row", padding: spacing.md, gap: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surfaceAlt, alignItems: "center" },
+  input: { flex: 1, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: radius.pill, paddingHorizontal: spacing.lg, paddingVertical: 12, color: colors.onSurface, fontSize: font.sizes.base, backgroundColor: colors.surfaceSecondary },
+  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", shadowColor: colors.brand, shadowOpacity: 0.5, shadowRadius: 12 },
 });

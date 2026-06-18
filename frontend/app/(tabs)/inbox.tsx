@@ -43,7 +43,7 @@ export default function Inbox() {
       <SafeAreaView style={styles.safe}>
         <View style={styles.center}>
           <EmptyState title="Sign in to view messages" />
-          <Pressable onPress={() => router.push("/login")}><Text style={styles.link}>Sign in</Text></Pressable>
+          <Pressable onPress={() => router.push("/login")}><Text style={styles.link}>Sign in →</Text></Pressable>
         </View>
       </SafeAreaView>
     );
@@ -52,20 +52,22 @@ export default function Inbox() {
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
       <View style={styles.header}>
+        <Text style={styles.kicker}>SIGNAL</Text>
         <Text style={styles.title}>Inbox</Text>
+        <Text style={styles.sub}>Conversations with backers and creators.</Text>
       </View>
       {loading ? (
-        <View style={styles.center}><ActivityIndicator color={colors.brandPrimary} /></View>
+        <View style={styles.center}><ActivityIndicator color={colors.brand} /></View>
       ) : threads.length === 0 ? (
         <EmptyState title="No messages yet" subtitle="Reach out to a creator from any project page to start a conversation." />
       ) : (
-        <ScrollView contentContainerStyle={{ paddingBottom: 110 }}>
+        <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
           {threads.map((t) => (
             <Pressable
               key={`${t.listing_id}::${t.other_user_id}`}
               testID={`thread-${t.listing_id}-${t.other_user_id}`}
               onPress={() => router.push(`/chat/${t.listing_id}/${t.other_user_id}`)}
-              style={styles.row}
+              style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.surfaceTertiary }]}
             >
               <View style={styles.avatar}>
                 {t.other_photo ? (
@@ -89,8 +91,10 @@ export default function Inbox() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.surface },
-  header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.md },
-  title: { fontSize: font.sizes.xxl, color: colors.onSurface, fontWeight: "500" },
+  header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
+  kicker: { color: colors.brand, fontSize: 11, fontWeight: "700", letterSpacing: 2 },
+  title: { fontSize: font.sizes.xxxl, color: colors.onSurface, fontWeight: "700", letterSpacing: -1, marginTop: 2 },
+  sub: { color: colors.onSurfaceTertiary, fontSize: font.sizes.base, marginTop: 4 },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   row: {
     flexDirection: "row", alignItems: "center", gap: spacing.md,
@@ -99,14 +103,15 @@ const styles = StyleSheet.create({
   },
   avatar: {
     width: 48, height: 48, borderRadius: 24,
-    backgroundColor: colors.brandTertiary,
+    backgroundColor: colors.surfaceTertiary,
     alignItems: "center", justifyContent: "center",
     overflow: "hidden",
+    borderWidth: 1, borderColor: colors.border,
   },
   avatarImg: { width: 48, height: 48 },
-  avatarText: { color: colors.onBrandTertiary, fontSize: font.sizes.lg, fontWeight: "500" },
-  rowTitle: { color: colors.onSurface, fontSize: font.sizes.lg, fontWeight: "500" },
-  rowSub: { color: colors.muted, fontSize: font.sizes.sm },
-  rowMsg: { color: colors.onSurfaceTertiary, fontSize: font.sizes.base, marginTop: 2 },
-  link: { color: colors.brandPrimary, fontWeight: "500", fontSize: font.sizes.lg, marginTop: spacing.md },
+  avatarText: { color: colors.brand, fontSize: font.sizes.lg, fontWeight: "700" },
+  rowTitle: { color: colors.onSurface, fontSize: font.sizes.lg, fontWeight: "600" },
+  rowSub: { color: colors.muted, fontSize: font.sizes.xs, letterSpacing: 0.5 },
+  rowMsg: { color: colors.onSurfaceTertiary, fontSize: font.sizes.base, marginTop: 4 },
+  link: { color: colors.brand, fontWeight: "600", fontSize: font.sizes.lg, marginTop: spacing.md },
 });
