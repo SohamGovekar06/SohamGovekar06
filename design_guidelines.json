@@ -1,0 +1,202 @@
+{
+  "app_name": "Nexora",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A structured, premium iOS-native environment blending the ambition of student innovation with the credibility of an investor marketplace.",
+  "color": {
+    "surface": "#F8F9FA",
+    "onSurface": "#1A1D20",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#343A40",
+    "surfaceTertiary": "#F1F3F5",
+    "onSurfaceTertiary": "#495057",
+    "surfaceInverse": "#212529",
+    "onSurfaceInverse": "#F8F9FA",
+    "brand": "#0D3B2E",
+    "brandPrimary": "#1B493C",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#A3B899",
+    "onBrandSecondary": "#0D3B2E",
+    "brandTertiary": "#E2EAE0",
+    "onBrandTertiary": "#1B493C",
+    "success": "#2B8A3E",
+    "onSuccess": "#FFFFFF",
+    "warning": "#E67700",
+    "onWarning": "#FFFFFF",
+    "error": "#C92A2A",
+    "onError": "#FFFFFF",
+    "info": "#495057",
+    "onInfo": "#FFFFFF",
+    "border": "#E9ECEF",
+    "borderStrong": "#CED4DA",
+    "divider": "#E9ECEF",
+    "light": {
+      "surface": "#F8F9FA",
+      "onSurface": "#1A1D20",
+      "surfaceSecondary": "#FFFFFF",
+      "onSurfaceSecondary": "#343A40",
+      "surfaceTertiary": "#F1F3F5",
+      "onSurfaceTertiary": "#495057",
+      "surfaceInverse": "#212529",
+      "onSurfaceInverse": "#F8F9FA",
+      "brand": "#0D3B2E",
+      "brandPrimary": "#1B493C",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#A3B899",
+      "onBrandSecondary": "#0D3B2E",
+      "brandTertiary": "#E2EAE0",
+      "onBrandTertiary": "#1B493C"
+    },
+    "dark": {
+      "surface": "#121212",
+      "onSurface": "#F8F9FA",
+      "surfaceSecondary": "#1E1E1E",
+      "onSurfaceSecondary": "#E9ECEF",
+      "surfaceTertiary": "#2C2C2C",
+      "onSurfaceTertiary": "#CED4DA",
+      "surfaceInverse": "#F8F9FA",
+      "onSurfaceInverse": "#121212",
+      "brand": "#A3B899",
+      "brandPrimary": "#A3B899",
+      "onBrandPrimary": "#0D3B2E",
+      "brandSecondary": "#1B493C",
+      "onBrandSecondary": "#E2EAE0",
+      "brandTertiary": "#23332A",
+      "onBrandTertiary": "#A3B899"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous iOS-native margins (lg/xl) around screen edges. Cards should never flush to the edge. Strict grouping of related items with tighter spacing (sm) and larger breaks between sections (xl/2xl). No arbitrary empty half-columns.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use on the bottom tab bar where the project feed scrolls underneath.",
+      "Use on floating headers in the Project Details screen.",
+      "Use as a bottom information overlay on featured Hero cards."
+    ],
+    "dont's": [
+      "Do not blur standard list cards or form fields.",
+      "Do not stack multiple glass surfaces on top of each other."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "haptics": {
+    "events": {
+      "tab_press": "light",
+      "buy_subscribe_invest_tap": "medium",
+      "filter_chip_select": "light",
+      "save_project": "success"
+    }
+  },
+  "screens": [
+    {
+      "name": "Home/Discover",
+      "purpose": "Mobile-first, card-based feed exposing users to high-quality project opportunities with strong trust cues.",
+      "states": {
+        "loading": "Centered spinner over surface color.",
+        "empty": "Illustration of an empty desk with 'No projects found in this category' and a 'Clear Filters' button.",
+        "error": "Readable error message 'Unable to load projects' with a 'Retry' button."
+      },
+      "layout": "Top area: Search bar paired with horizontal scrollable filter chips (Category, Stage). Below: Feed begins with a Featured Hero Card (100% width minus padding) displaying a project cover photo, bottom-to-top gradient scrim, and project title overlaid in bottom 30%. Followed by a vertical list of Project Cards. Each card includes: Image at top (with university badge overlaid), Title, 2-line summary, prominent traction metrics (e.g., 'MVP Stage', '12 Backers'), and a primary 'View' button."
+    },
+    {
+      "name": "Project Details",
+      "purpose": "Deep dive into a project offering clear decision-making information and direct investment/purchase actions.",
+      "states": {
+        "loading": "Skeleton screen showing cover image outline and text bars.",
+        "empty": "N/A",
+        "error": "Error message with a 'Back to Feed' button."
+      },
+      "layout": "Full-bleed cover image at the top with a sticky glass header (Back, Share, Save) appearing on scroll. Below image: Title, Creator Avatar & Name (side-by-side), Tags (AI, Robotics). Followed by tabbed or stacked sections: 'The Vision', 'Demo Video', 'Team', 'Files & Access (Locked)'. Bottom of screen: Sticky bottom bar (glass or solid surface) pinned above safe area, containing primary CTAs (Buy, Subscribe, Invest)."
+    },
+    {
+      "name": "Creator Dashboard",
+      "purpose": "Central hub for students to manage their listed projects and track engagement.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "Empty state illustration with 'List your first project' primary CTA.",
+        "error": "Error fetching dashboard data with a 'Retry' CTA."
+      },
+      "layout": "Header with 'My Projects' title. A segmented control or horizontal scroll to switch between 'Listings', 'Backers', 'Subscribers', and 'Pledges'. Display stats (Total Raised, Views) in a 2-column grid at the top. Below: Vertical list of active listings with quick edit/manage buttons."
+    },
+    {
+      "name": "Inbox/Messages",
+      "purpose": "Threaded conversations between creators and backers.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "Illustration with 'No messages yet' and a subtext 'Reach out to a creator to learn more about their project.'",
+        "error": "Error loading messages."
+      },
+      "layout": "Standard iOS-style list of conversations. Each row features an Avatar, Creator/Backer Name, Project Title as sub-label, and the latest message snippet. Unread indicator on the right."
+    }
+  ],
+  "images": {
+    "hero_featured_project": {
+      "url": "https://images.unsplash.com/photo-1742767069929-0c663150b164?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwZW5naW5lZXJpbmclMjByb2JvdGljcyUyMHByb2plY3R8ZW58MHx8fHwxNzgxNzg1ODE5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Robot prototype being viewed by people."
+    },
+    "hardware_project_thumbnail": {
+      "url": "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwZW5naW5lZXJpbmclMjByb2JvdGljcyUyMHByb2plY3R8ZW58MHx8fHwxNzgxNzg1ODE5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "electronic device with wheels."
+    },
+    "saas_project_thumbnail": {
+      "url": "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMG1pbmltYWxpc3QlMjBzYWFzJTIwZGFzaGJvYXJkJTIwcHJvdG90eXBlfGVufDB8fHx8MTc4MTc4NTgxOXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Employer dashboard showing application trends and key metrics."
+    },
+    "university_campus_cover": {
+      "url": "https://images.unsplash.com/photo-1642552187855-388a77930fa8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwY2FtcHVzJTIwbW9kZXJuJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc4MTc4NTgxOXww&ixlib=rb-4.1.0&q=85",
+      "alt": "a large building with many windows and benches in front of it"
+    },
+    "hacker_student_avatar": {
+      "url": "https://images.unsplash.com/photo-1602529710584-458a995c8785?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwaGFja2VyJTIwY29kaW5nJTIwbGFwdG9wfGVufDB8fHx8MTc4MTc4NTgxOXww&ixlib=rb-4.1.0&q=85",
+      "alt": "man in black hoodie using macbook"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Adopt the iOS-Native Clean personality. This app targets both students and investors, so it must feel highly credible, trustworthy, and organized, not chaotic or overly playful.",
+    "Implement the Deep Forest Green and Sage palette. Absolutely no blue or indigo hues anywhere in the app, including default system buttons, info messages, or text inputs. Use Slate grey if you need a neutral status color.",
+    "Typography must be locked to Plus Jakarta Sans for both display and text. Cap font weights strictly at 500.",
+    "Project Cards must prioritize trust indicators: always show a university tag or verified badge, clear traction/stage metrics, and a single, distinct primary CTA (e.g., View).",
+    "In the Project Details screen, the Buy/Subscribe/Invest actions MUST be grouped inside a sticky bottom bar (floating above safe area) so they are always accessible regardless of scroll depth.",
+    "Use a vertical gradient scrim (transparent to surfaceInverse) over the bottom of any image where text is overlaid (Hero cards, Project Detail covers) to guarantee AAA contrast.",
+    "Avoid using emoji in any system UI, including empty states. Rely on standard icons (Phosphor) and clean illustrations."
+  ]
+}
